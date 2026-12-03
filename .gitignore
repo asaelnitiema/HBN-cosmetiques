@@ -1,0 +1,10 @@
+﻿*.zip
+*.exe
+runtime/
+node_modules/
+*.class
+target/
+.idea/
+.vscode/
+*.log
+*.db

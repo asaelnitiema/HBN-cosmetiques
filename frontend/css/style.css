@@ -1,0 +1,2498 @@
+/**
+ * Feuille de Style Principale - HBN Cosmétique
+ * Design Moderne, Ergonomique & Professionnel
+ */
+
+:root {
+  --bg-main: #f3f4f6;
+  --bg-card: #ffffff;
+  --text-main: #1f2937;
+  --text-muted: #6b7280;
+  --primary: #7c5cbf;
+  --primary-hover: #6347a0;
+  --accent-gold: #b5853a;
+  --accent-gold-light: #fdf6e3;
+  --brand-dark: #2d2a5e;
+  --success: #2e9e6e;
+  --warning: #d97706;
+  --danger: #c0392b;
+  --border: #dde1e7;
+  --radius: 8px;
+  --shadow: 0 2px 4px -1px rgb(0 0 0 / 0.07), 0 1px 3px -1px rgb(0 0 0 / 0.07);
+  --shadow-lg: 0 6px 12px -3px rgb(0 0 0 / 0.08), 0 3px 6px -3px rgb(0 0 0 / 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================== EN-TÊTE PRINCIPAL ================== */
+.app-header {
+  background: linear-gradient(135deg, #2d2a5e 0%, #3d1f5c 100%);
+  color: #ffffff;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.brand-section {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-logo-badge {
+  background: linear-gradient(135deg, #c58940 0%, #e0a96d 100%);
+  color: #1e1b4b;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: 1px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(197, 137, 64, 0.4);
+}
+
+.brand-titles h1 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+}
+
+.brand-titles p {
+  font-size: 11px;
+  color: #d8b4e2;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.header-meta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.clock-badge {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #f1f5f9;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.user-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.user-role-pill {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 12px;
+  text-transform: uppercase;
+}
+
+.role-admin { background: #b5853a; color: #1e1b4b; }
+.role-administrateur { background: #b5853a; color: #2d2a5e; }
+.role-vendeur { background: #2554a0; color: #ffffff; }
+
+.btn-logout {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-logout:hover {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+/* ================== NAVIGATION PRINCIPALE ================== */
+.nav-ribbon {
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+  padding: 6px 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+}
+
+.nav-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: #f1f5f9;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.nav-tab:hover {
+  background: #e2e8f0;
+}
+
+.nav-tab.active {
+  background: var(--brand-dark);
+  color: #ffffff;
+  border-color: var(--brand-dark);
+}
+
+.nav-tab-pos {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  border-color: #059669;
+}
+.nav-tab-pos:hover {
+  background: #059669;
+}
+
+/* ================== CONTENEUR PRINCIPAL ================== */
+.app-container {
+  flex: 1;
+  padding: 20px;
+  max-width: 1600px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ================== ÉCRAN POINT DE VENTE (POS / CAISSE) ================== */
+.pos-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 20px;
+}
+
+.pos-main-card {
+  background: #ffffff;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+
+.pos-shortcut-bar {
+  background: #1e293b;
+  color: #ffffff;
+  padding: 10px 16px;
+  display: flex;
+  gap: 12px;
+  border-top-left-radius: var(--radius);
+  border-top-right-radius: var(--radius);
+  flex-wrap: wrap;
+}
+
+.pos-shortcut-badge {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.pos-shortcut-badge kbd {
+  background: #c58940;
+  color: #1e1b4b;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-weight: 800;
+  font-size: 11px;
+}
+
+.pos-header-form {
+  padding: 14px 18px;
+  background: #f8fafc;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.form-control {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 13px;
+  background: #ffffff;
+  color: var(--text-main);
+  outline: none;
+  transition: border 0.2s;
+}
+
+.form-control:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(157, 78, 221, 0.15);
+}
+
+.pos-search-row {
+  padding: 12px 18px;
+  display: flex;
+  gap: 12px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+}
+
+.search-input-wrap {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--text-muted);
+}
+
+.search-input-wrap input {
+  padding-left: 38px;
+  width: 100%;
+}
+
+/* ================== TABLEAUX DE DONNÉES ================== */
+.table-container {
+  overflow-x: auto;
+  flex: 1;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.data-table th {
+  background: #f1f5f9;
+  color: var(--text-muted);
+  font-weight: 700;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.data-table tr:hover {
+  background: #f8fafc;
+}
+
+.stock-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.stock-ok { background: #d1fae5; color: #065f46; }
+.stock-low { background: #fee2e2; color: #991b1b; }
+
+/* ================== AFFICHAGE DIGITAL CAISSE (STYLE GESTCOM) ================== */
+.pos-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.digital-display-card {
+  background: #1e2433;
+  color: #ffffff;
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  border: 1px solid #2d3748;
+}
+
+.digital-row {
+  margin-bottom: 14px;
+}
+
+.digital-row:last-child {
+  margin-bottom: 0;
+}
+
+.digital-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #94a3b8;
+  margin-bottom: 4px;
+}
+
+.digital-value {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 26px;
+  font-weight: 800;
+  text-align: right;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #111827;
+  border: 1px solid #2d3748;
+}
+
+.digital-total { color: #60a5fa; }
+.digital-remis { color: #a78bfa; }
+.digital-rendu { color: #6ee7b7; }
+
+.pos-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn {
+  padding: 12px 18px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+}
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-success {
+  background: #2e9e6e;
+  color: #ffffff;
+}
+.btn-success:hover {
+  background: #237a55;
+}
+
+.btn-danger {
+  background: #c0392b;
+  color: #ffffff;
+}
+.btn-danger:hover {
+  background: #a93226;
+}
+
+.btn-secondary {
+  background: #f1f5f9;
+  color: var(--text-main);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover {
+  background: #e2e8f0;
+}
+
+/* ================== ÉCRAN ARRÊT DES CAISSES (IMAGE 1) ================== */
+.arret-caisse-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.arret-header-bar {
+  background: #ffffff;
+  padding: 14px 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.arret-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.summary-card {
+  background: #ffffff;
+  padding: 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  border-left: 4px solid var(--primary);
+}
+
+.summary-card-green { border-left-color: #10b981; }
+.summary-card-blue { border-left-color: #3b82f6; }
+.summary-card-red { border-left-color: #ef4444; }
+.summary-card-gold { border-left-color: #c58940; }
+
+.summary-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.summary-amount {
+  font-size: 22px;
+  font-weight: 800;
+  margin-top: 6px;
+  color: var(--text-main);
+}
+
+/* ================== MODALES ================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+
+.modal-card {
+  background: #ffffff;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 600px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: modalFadeIn 0.25s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modal-header {
+  background: #1e1b4b;
+  color: #ffffff;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-body {
+  padding: 20px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.modal-footer {
+  padding: 14px 20px;
+  background: #f8fafc;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* ================== TICKET DE CAISSE THERMIQUE (80MM) ================== */
+.ticket-caisse-view {
+  width: 320px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 20px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+  color: #000000;
+  border: 1px dashed #cbd5e1;
+}
+
+.ticket-header {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.ticket-header h2 {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.ticket-line {
+  border-top: 1px dashed #000;
+  margin: 8px 0;
+}
+
+.ticket-item-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.ticket-total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: bold;
+  margin-top: 6px;
+}
+
+/* IMPRESSION PROPRE TICKET */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .printable-receipt, .printable-receipt * {
+    visibility: visible;
+  }
+  .printable-receipt {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 80mm !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+  }
+}
+
+
+/* ================== ÉCRAN ARRÊTS DES CAISSES (STYLE GESTCOM ACCESS FIDÈLE) ================== */
+.arret-access-window {
+  background: #f1f5f9;
+  border: 2px solid #cbd5e1;
+  border-radius: 6px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px;
+}
+
+.arret-access-title-banner {
+  background: #15803d;
+  color: #ffffff;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 6px 12px;
+  border-radius: 4px;
+}
+
+.arret-access-toolbar {
+  background: #e2e8f0;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.arret-toolbar-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.arret-input {
+  padding: 4px 8px;
+  border: 1px solid #94a3b8;
+  border-radius: 3px;
+  font-size: 12px;
+  background: #ffffff;
+}
+
+.btn-access {
+  background: #e2e8f0;
+  color: #0f172a;
+  border: 1px solid #94a3b8;
+  padding: 4px 12px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+.btn-access:hover {
+  background: #cbd5e1;
+}
+
+.btn-access-red {
+  background: #dc2626;
+  color: #ffffff;
+  border: 1px solid #b91c1c;
+  padding: 4px 16px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-left: auto;
+}
+.btn-access-red:hover {
+  background: #b91c1c;
+}
+
+/* Grille 2 colonnes pour les boîtes de tableaux */
+.arret-access-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.arret-panel {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.arret-panel-header {
+  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.header-darkgreen { background: #276749; }
+.header-lightgreen { background: #4a7c2f; }
+.header-blue { background: #2554a0; }
+.header-red { background: #9b2828; }
+.header-yellow { background: #a06c1a; }
+
+.digital-badge {
+  background: #020617;
+  color: #38bdf8;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 3px;
+  border: 1px solid #334155;
+  min-width: 90px;
+  text-align: right;
+}
+
+.arret-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.arret-table th {
+  background: #e2e8f0;
+  color: #1e293b;
+  font-weight: 700;
+  padding: 5px 8px;
+  border: 1px solid #cbd5e1;
+  white-space: nowrap;
+}
+
+.arret-table td {
+  padding: 5px 8px;
+  border: 1px solid #cbd5e1;
+  white-space: nowrap;
+}
+
+.arret-table tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.arret-nav-footer {
+  background: #f1f5f9;
+  border-top: 1px solid #cbd5e1;
+  padding: 3px 8px;
+  font-size: 10px;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-access-btn {
+  background: #e2e8f0;
+  border: 1px solid #94a3b8;
+  padding: 1px 4px;
+  border-radius: 2px;
+  font-size: 9px;
+  cursor: pointer;
+}
+
+/* Zone inférieure (Dépôts + Matrice Totaux + Actions) */
+.arret-bottom-row {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr auto;
+  gap: 10px;
+  align-items: stretch;
+}
+
+/* Matrice de synthèse récapitulative Access */
+.access-summary-matrix {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.matrix-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.matrix-pill {
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 10px;
+  min-width: 90px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.pill-green { background: #276749; }
+.pill-lightgreen { background: #4a7c2f; }
+.pill-blue { background: #2554a0; }
+.pill-orange { background: #a06c1a; }
+.pill-red { background: #9b2828; }
+.pill-darkgreen { background: #1d5c40; }
+
+.matrix-val {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-weight: 700;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+  min-width: 90px;
+  text-align: right;
+}
+
+.matrix-caisse-digital {
+  background: #1e2433;
+  color: #6ee7b7;
+  border: 1px solid #2d3748;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-weight: 900;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 16px;
+  min-width: 120px;
+  text-align: right;
+}
+
+/* Boutons d'actions à droite */
+.access-actions-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  justify-content: center;
+}
+
+.access-tabstrip {
+  background: #e2e8f0;
+  border-top: 1px solid #cbd5e1;
+  padding: 4px 10px;
+  display: flex;
+  gap: 12px;
+  font-size: 11px;
+  color: #475569;
+  font-weight: 600;
+}
+
+/* ================== CELLULES ÉDITABLES ARRÊT CAISSE ================== */
+.arret-edit-cell {
+  border: 1px solid #b0b8c4;
+  border-radius: 3px;
+  padding: 2px 5px;
+  font-size: 11px;
+  background: #fffef5;
+  font-family: inherit;
+  width: 100%;
+  color: #1f2937;
+  transition: border 0.15s, box-shadow 0.15s;
+}
+
+.arret-edit-cell:focus {
+  outline: none;
+  border-color: #7c5cbf;
+  box-shadow: 0 0 0 2px rgba(124, 92, 191, 0.18);
+  background: #faf8ff;
+}
+
+.arret-edit-cell:hover {
+  border-color: #7c5cbf;
+}
+
+/* Indicateur visuel que la cellule est éditable */
+.arret-table td:has(.arret-edit-cell) {
+  background: #fffef8;
+}
+
+/* ==========================================================================
+   NOUVEAU DESIGN TABLEAU DE BORD (DASHBOARD MODERNE & ÉPURÉ)
+   ========================================================================== */
+.dash-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 1. En-tête d'accueil */
+.dash-header-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.dash-welcome-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dash-welcome-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: #fdf6e3;
+  border: 1px solid #f3d99d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.dash-welcome-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1f2937;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dash-welcome-subtitle {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 3px;
+}
+
+.dash-role-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-admin {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.badge-vendeur {
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+}
+
+.dash-pos-btn {
+  background: #276749;
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 2px 4px rgba(39, 103, 73, 0.2);
+  transition: all 0.2s;
+}
+
+.dash-pos-btn:hover {
+  background: #1e5239;
+  transform: translateY(-1px);
+}
+
+/* 2. Cartes KPI */
+.dash-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.dash-kpi-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dash-kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.06);
+}
+
+.kpi-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kpi-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.kpi-icon-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.kpi-icon-circle.blue { background: #eff6ff; color: #2563eb; }
+.kpi-icon-circle.green { background: #f0fdf4; color: #16a34a; }
+.kpi-icon-circle.amber { background: #fffbeb; color: #d97706; }
+.kpi-icon-circle.gold { background: #fefce8; color: #ca8a04; }
+.kpi-icon-circle.purple { background: #faf5ff; color: #7c5cbf; }
+
+.kpi-value {
+  font-size: 24px;
+  font-weight: 800;
+  margin-top: 8px;
+  font-family: inherit;
+}
+
+.text-blue { color: #1e40af; }
+.text-green { color: #15803d; }
+.text-amber { color: #b45309; }
+.text-gold { color: #854d0e; }
+.text-purple { color: #5b21b6; }
+
+.kpi-meta {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-top: 4px;
+}
+
+/* 3. Section Titre */
+.dash-section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #4b5563;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-top: 4px;
+}
+
+/* 4. Grille de modules d'accès rapide */
+.dash-modules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.dash-module-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+
+.dash-module-card:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+}
+
+.dash-module-card.module-pos {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+.dash-module-card.module-pos:hover {
+  background: #dcfce7;
+  border-color: #86efac;
+}
+
+.module-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.module-icon-wrap.bg-green { background: #dcfce7; color: #15803d; }
+.module-icon-wrap.bg-teal { background: #ccfbf1; color: #0f766e; }
+.module-icon-wrap.bg-purple { background: #ede9fe; color: #6d28d9; }
+.module-icon-wrap.bg-blue { background: #dbeafe; color: #1d4ed8; }
+.module-icon-wrap.bg-amber { background: #fef3c7; color: #b45309; }
+.module-icon-wrap.bg-slate { background: #f1f5f9; color: #475569; }
+
+.module-content {
+  flex: 1;
+}
+
+.module-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.module-desc {
+  font-size: 11px;
+  color: #6b7280;
+  margin-top: 2px;
+  line-height: 1.35;
+}
+
+.module-arrow {
+  color: #9ca3af;
+  font-size: 16px;
+  font-weight: bold;
+  transition: transform 0.2s;
+}
+
+.dash-module-card:hover .module-arrow {
+  transform: translateX(3px);
+  color: #4b5563;
+}
+
+/* 5. Activité récente (2 colonnes) */
+.dash-activity-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+}
+
+/* ==========================================================================
+   NOUVELLE MISE EN PAGE DU DASHBOARD AVEC LOGO CENTRAL MAJESTUEUX
+   ========================================================================== */
+.dash-center-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 360px 1.2fr;
+  gap: 18px;
+  align-items: start;
+}
+
+@media (max-width: 1200px) {
+  .dash-center-layout {
+    grid-template-columns: 1fr 340px 1fr;
+  }
+}
+
+@media (max-width: 980px) {
+  .dash-center-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dash-side-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Carte centrale dédiée à la marque HBN Cosmétique */
+.dash-center-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  background: radial-gradient(circle at 50% 20%, #faf8f5 0%, #ffffff 70%);
+}
+
+.dash-center-halo {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fef9ee 0%, #fdf5e6 70%, #faebd7 100%);
+  border: 2px solid #e6caa3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  box-shadow: 0 4px 15px rgba(181, 133, 58, 0.15);
+  margin-bottom: 12px;
+}
+
+.dash-center-logo {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(181, 133, 58, 0.25));
+}
+
+.dash-center-brand-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: #2d2a5e;
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+.dash-center-brand-tagline {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #b5853a;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.dash-center-contact {
+  font-size: 12px;
+  color: #4b5563;
+  font-weight: 600;
+  margin-top: 4px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed #e2e8f0;
+  width: 100%;
+}
+
+/* Bloc d'état de caisse en temps réel au centre */
+.dash-center-status-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  width: 100%;
+  margin: 14px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.dash-center-status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+
+.dash-center-status-label {
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.dash-center-status-val {
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.dash-center-main-btn {
+  width: 100%;
+  background: #276749;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 2px 6px rgba(39, 103, 73, 0.25);
+  transition: all 0.2s;
+  letter-spacing: 0.5px;
+}
+
+.dash-center-main-btn:hover {
+  background: #1e5239;
+  transform: translateY(-1px);
+}
+
+.dash-center-sub-links {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.dash-center-sub-btn {
+  flex: 1;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  transition: all 0.15s;
+}
+
+.dash-center-sub-btn:hover {
+  background: #e2e8f0;
+  border-color: #94a3b8;
+}
+
+@media (max-width: 1024px) {
+  .dash-activity-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dash-panel-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  display: flex;
+  flex-direction: column;
+}
+
+.dash-panel-head {
+  padding: 12px 18px;
+  background: #f8fafc;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dash-panel-link {
+  font-size: 12px;
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+}
+.dash-panel-link:hover {
+  text-decoration: underline;
+}
+
+.dash-panel-body {
+  padding: 14px 18px;
+  flex: 1;
+}
+
+.dash-empty-state {
+  text-align: center;
+  padding: 30px 10px;
+}
+
+.dash-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.dash-table th {
+  text-align: left;
+  padding: 6px 8px;
+  color: #6b7280;
+  font-weight: 600;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.dash-table td {
+  padding: 8px 8px;
+  border-bottom: 1px solid #f3f4f6;
+  vertical-align: middle;
+}
+
+.dash-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 10px;
+}
+
+.tag-green { background: #dcfce7; color: #166534; }
+.tag-amber { background: #fef3c7; color: #92400e; }
+
+.dash-btn-sm {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  padding: 2px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 11px;
+}
+.dash-btn-sm:hover {
+  background: #e2e8f0;
+}
+
+.dash-alert-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  background: #fffbeb;
+  border: 1px solid #fef3c7;
+  border-radius: 6px;
+}
+
+.dash-stock-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 10px;
+  display: inline-block;
+}
+
+.badge-rupture { background: #fee2e2; color: #991b1b; }
+.badge-alerte { background: #fef3c7; color: #92400e; }
+
+/* ==========================================================================
+   STYLE FIDÈLE MS ACCESS : ENCAISSEMENT DE VENTE DE PRODUITS (CAISSE GESTCOM)
+   ========================================================================== */
+.pos-access-window {
+  background: #e2e8f0;
+  border: 2px solid #94a3b8;
+  border-radius: 4px;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.22);
+  display: flex;
+  flex-direction: column;
+  font-family: Tahoma, Segoe UI, sans-serif;
+  color: #0f172a;
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  position: relative;
+  resize: both;
+  overflow: auto;
+  min-width: 750px;
+  min-height: 480px;
+  transition: width 0.15s ease, height 0.15s ease;
+}
+
+/* État Plein Écran / Agrandie (Maximized) */
+.pos-access-window.is-maximized {
+  position: fixed !important;
+  top: 52px !important;
+  left: 8px !important;
+  right: 8px !important;
+  bottom: 8px !important;
+  width: calc(100vw - 16px) !important;
+  max-width: none !important;
+  height: calc(100vh - 60px) !important;
+  max-height: none !important;
+  z-index: 1000 !important;
+  resize: none !important;
+  transform: none !important;
+  margin: 0 !important;
+}
+
+.pos-access-window.is-maximized .pos-access-cart-list {
+  max-height: calc(100vh - 430px) !important;
+}
+
+/* État Réduite (Minimized) : Dock en bas à droite */
+.pos-access-window.is-minimized {
+  position: fixed !important;
+  bottom: 16px !important;
+  right: 24px !important;
+  width: 380px !important;
+  max-width: 380px !important;
+  height: auto !important;
+  min-height: auto !important;
+  min-width: auto !important;
+  z-index: 1000 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35) !important;
+  resize: none !important;
+  margin: 0 !important;
+  transform: none !important;
+  border-color: #2563eb !important;
+}
+
+.pos-access-window.is-minimized .pos-access-body {
+  display: none !important;
+}
+
+/* 1. Barre de titre de fenêtre style Windows / Access */
+.pos-access-win-header {
+  background: #cbd5e1;
+  border-bottom: 1px solid #94a3b8;
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  color: #1e293b;
+  cursor: grab;
+  user-select: none;
+}
+
+.pos-access-win-header:active {
+  cursor: grabbing;
+}
+
+.pos-access-window.is-maximized .pos-access-win-header {
+  cursor: default;
+}
+
+.pos-access-win-controls {
+  display: flex;
+  gap: 3px;
+}
+
+.pos-access-win-btn {
+  background: #e2e8f0;
+  border: 1px solid #94a3b8;
+  width: 20px;
+  height: 18px;
+  font-size: 10px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 2px;
+  color: #1e293b;
+}
+
+.pos-access-win-btn:hover {
+  background: #cbd5e1;
+}
+
+.pos-access-win-btn.close:hover {
+  background: #ef4444;
+  color: #ffffff;
+  border-color: #b91c1c;
+}
+
+/* Corps de fenêtre qui se masque en cas de réduction */
+.pos-access-body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 2. Bandeau Digital Vert Supérieur (Date, Heure, Utilisateur, N° Vente, Boutique) */
+.pos-access-led-bar {
+  background: #090d16;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-bottom: 2px solid #1e293b;
+}
+
+.pos-access-led-box {
+  background: #020617;
+  color: #22c55e;
+  border: 1px solid #166534;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+  font-weight: 900;
+  padding: 3px 10px;
+  border-radius: 3px;
+  letter-spacing: 1px;
+  text-shadow: 0 0 4px rgba(34, 197, 94, 0.4);
+}
+
+.pos-access-led-label {
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+/* 3. Bandeau Titre Sombre */
+.pos-access-subbanner {
+  background: #1e293b;
+  color: #60a5fa;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  padding: 4px;
+  border-bottom: 1px solid #334155;
+}
+
+/* 4. Barre des Raccourcis Clavier */
+.pos-access-shortcuts-bar {
+  background: #e2e8f0;
+  padding: 5px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.pos-access-key-btn {
+  background: #f1f5f9;
+  border: 1px solid #94a3b8;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #1e293b;
+  cursor: pointer;
+  border-radius: 2px;
+  box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+}
+.pos-access-key-btn:hover {
+  background: #cbd5e1;
+}
+.pos-access-key-btn strong {
+  color: #4338ca;
+}
+
+/* 5. Section Formulaire Milieu (Client / Type / Vendeur VS Totaux Digitaux) */
+.pos-access-middle {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 12px;
+  padding: 10px;
+  background: #f1f5f9;
+}
+
+.pos-access-form-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pos-access-form-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pos-access-pill-label {
+  background: #581c87;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 2px;
+  min-width: 105px;
+  text-align: left;
+}
+
+.pos-access-input {
+  padding: 3px 6px;
+  font-size: 12px;
+  border: 1px solid #94a3b8;
+  border-radius: 2px;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.pos-access-small-btn {
+  background: #e2e8f0;
+  border: 1px solid #94a3b8;
+  padding: 3px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 2px;
+}
+.pos-access-small-btn:hover {
+  background: #cbd5e1;
+}
+
+/* Bloc des 3 Totaux Digitaux à droite */
+.pos-access-totals-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pos-access-total-box {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  align-items: center;
+  gap: 4px;
+}
+
+.pos-access-total-label {
+  background: #581c87;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 5px 8px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.pos-access-digital-val {
+  background: #020617;
+  color: #22c55e;
+  border: 1px solid #334155;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 16px;
+  font-weight: 900;
+  padding: 3px 8px;
+  text-align: right;
+  border-radius: 2px;
+  width: 100%;
+  outline: none;
+}
+
+/* 6. Ruban Séparateur Motif Pagne / Géométrique Africain */
+.pos-access-ribbon {
+  height: 14px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    45deg,
+    #78350f,
+    #78350f 10px,
+    #b45309 10px,
+    #b45309 20px,
+    #ca8a04 20px,
+    #ca8a04 30px,
+    #1e1b4b 30px,
+    #1e1b4b 40px,
+    #991b1b 40px,
+    #991b1b 50px
+  );
+  border-top: 1px solid #451a03;
+  border-bottom: 1px solid #451a03;
+}
+
+/* 7. Barre d'actions Access (Boutons Ticket Caisse, Valider, etc.) */
+.pos-access-actions-bar {
+  background: #e2e8f0;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.pos-access-act-btn {
+  background: #e2e8f0;
+  color: #0f172a;
+  border: 1px solid #94a3b8;
+  padding: 4px 12px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+}
+.pos-access-act-btn:hover {
+  background: #cbd5e1;
+}
+
+.pos-access-btn-close {
+  background: #dc2626;
+  color: #ffffff;
+  border: 1px solid #b91c1c;
+  padding: 4px 16px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-left: auto;
+}
+.pos-access-btn-close:hover {
+  background: #b91c1c;
+}
+
+/* 8. Tableau & Ligne de Saisie Articles */
+.pos-access-grid-container {
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.pos-access-grid-header {
+  display: grid;
+  grid-template-columns: 45px 140px 1fr 70px 70px 90px 75px 95px 35px;
+  background: #312e81;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  border-bottom: 1px solid #1e1b4b;
+  align-items: center;
+  height: 28px;
+  box-sizing: border-box;
+}
+
+.pos-access-th {
+  padding: 0 6px;
+  border-right: 1px solid rgba(255,255,255,0.15);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.pos-access-th.th-stock { background: #15803d; justify-content: center; }
+.pos-access-th.th-qte { background: #1d4ed8; justify-content: center; }
+.pos-access-th.th-prix { background: #ca8a04; justify-content: flex-end; color: #ffffff; }
+
+/* Ligne active de saisie (au-dessus du tableau - ALIGNEMENT PARFAIT) */
+.pos-access-entry-row {
+  display: grid;
+  grid-template-columns: 45px 140px 1fr 70px 70px 90px 75px 95px 35px;
+  background: #f8fafc;
+  border-bottom: 2px solid #cbd5e1;
+  align-items: center;
+  height: 32px;
+  box-sizing: border-box;
+  padding: 0;
+}
+
+.pos-access-entry-cell {
+  padding: 0 3px;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.pos-access-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #166534;
+  font-weight: 900;
+  font-size: 13px;
+  width: 100%;
+  height: 26px;
+  user-select: none;
+}
+
+/* Tous les champs de la ligne de saisie ont EXACTEMENT la même hauteur et même ligne de base */
+.pos-access-entry-row input,
+.pos-access-entry-row select,
+.pos-access-entry-row .badge-access-stock,
+.pos-access-entry-row .badge-access-prix,
+.pos-access-entry-row .badge-access-total,
+.pos-access-entry-row .pos-access-add-btn {
+  height: 26px !important;
+  max-height: 26px !important;
+  min-height: 26px !important;
+  box-sizing: border-box !important;
+  font-size: 11px !important;
+  margin: 0 !important;
+  vertical-align: middle !important;
+  border-radius: 2px !important;
+}
+
+.pos-access-entry-row input,
+.pos-access-entry-row select {
+  padding: 2px 6px !important;
+  border: 1px solid #94a3b8 !important;
+  background: #ffffff !important;
+  color: #0f172a !important;
+  width: 100% !important;
+  line-height: 20px !important;
+}
+
+.pos-access-entry-row input:focus,
+.pos-access-entry-row select:focus {
+  outline: none !important;
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 1px #2563eb !important;
+}
+
+.badge-access-stock {
+  background: #22c55e !important;
+  color: #ffffff !important;
+  font-weight: 900 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid #16a34a !important;
+  width: 100% !important;
+  padding: 0 !important;
+}
+
+.badge-access-prix {
+  background: #fef08a !important;
+  color: #854d0e !important;
+  font-weight: 800 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  border: 1px solid #eab308 !important;
+  width: 100% !important;
+  padding: 0 5px !important;
+}
+
+.badge-access-total {
+  background: #ffffff;
+  color: #1e1b4b;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  border: 1px solid #cbd5e1;
+  width: 100%;
+  padding: 0 5px;
+}
+
+.pos-access-add-btn {
+  background: #22c55e !important;
+  color: #ffffff !important;
+  border: 1px solid #16a34a !important;
+  cursor: pointer !important;
+  font-weight: 900 !important;
+  font-size: 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  padding: 0 !important;
+}
+.pos-access-add-btn:hover {
+  background: #16a34a !important;
+}
+
+/* Lignes du panier existant */
+.pos-access-cart-list {
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.pos-access-row-item {
+  display: grid;
+  grid-template-columns: 45px 140px 1fr 70px 70px 90px 75px 95px 35px;
+  font-size: 11px;
+  border-bottom: 1px solid #e2e8f0;
+  align-items: center;
+  background: #ffffff;
+  height: 28px;
+  box-sizing: border-box;
+}
+
+.pos-access-row-item:nth-child(even) {
+  background: #f8fafc;
+}
+
+.pos-access-td {
+  padding: 0 6px;
+  border-right: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* 9. Barre de navigation Access au pied */
+.pos-access-footer {
+  background: #f1f5f9;
+  border-top: 1px solid #cbd5e1;
+  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.pos-v2-container {
+  display: grid;
+  grid-template-columns: 1fr 390px;
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .pos-v2-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Colonne Gauche : Recherche + Produits rapides + Panier */
+.pos-v2-main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Bandeau raccourcis épuré */
+.pos-v2-shortcuts {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.pos-v2-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  color: #4b5563;
+  font-weight: 500;
+}
+
+.pos-v2-key kbd {
+  background: #276749;
+  color: #ffffff;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-weight: 800;
+  font-size: 10px;
+}
+
+/* En-tête Client & Mode */
+.pos-v2-header-bar {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.pos-v2-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.pos-v2-field select,
+.pos-v2-field input {
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 12px;
+  background: #ffffff;
+}
+
+.pos-toggle-group {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.pos-toggle-btn {
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  border: none;
+  background: #f9fafb;
+  color: #4b5563;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.pos-toggle-btn.active-comptant {
+  background: #276749;
+  color: #ffffff;
+}
+
+.pos-toggle-btn.active-credit {
+  background: #b45309;
+  color: #ffffff;
+}
+
+/* Barre de recherche scan */
+.pos-v2-search-box {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.pos-v2-search-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 13px;
+  outline: none;
+}
+.pos-v2-search-input:focus {
+  border-color: #7c5cbf;
+  box-shadow: 0 0 0 2px rgba(124, 92, 191, 0.15);
+}
+
+/* Filtres de catégories */
+.pos-category-pills {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.pos-cat-pill {
+  padding: 5px 12px;
+  border-radius: 16px;
+  font-size: 11px;
+  font-weight: 600;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  color: #4b5563;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+.pos-cat-pill:hover {
+  background: #f3f4f6;
+  border-color: #cbd5e1;
+}
+
+.pos-cat-pill.active {
+  background: #2d2a5e;
+  color: #ffffff;
+  border-color: #2d2a5e;
+}
+
+/* Grille de sélection rapide de produits */
+.pos-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+  max-height: 180px;
+  overflow-y: auto;
+  background: #f8fafc;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px dashed #cbd5e1;
+}
+
+.pos-prod-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.pos-prod-card:hover {
+  border-color: #7c5cbf;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.pos-prod-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: #1f2937;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pos-prod-price {
+  font-size: 12px;
+  font-weight: 800;
+  color: #276749;
+  margin-top: 4px;
+}
+
+.pos-prod-stock {
+  font-size: 9px;
+  font-weight: 600;
+  color: #6b7280;
+  margin-top: 2px;
+}
+
+/* Tableau du Panier */
+.pos-cart-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.pos-cart-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.pos-cart-table th {
+  background: #f8fafc;
+  padding: 8px 10px;
+  font-weight: 700;
+  color: #6b7280;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.pos-cart-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.pos-qty-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.pos-stepper-btn {
+  width: 22px;
+  height: 22px;
+  border: 1px solid #cbd5e1;
+  background: #f1f5f9;
+  border-radius: 3px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pos-stepper-btn:hover {
+  background: #e2e8f0;
+}
+
+.pos-qty-input {
+  width: 38px;
+  text-align: center;
+  border: 1px solid #cbd5e1;
+  border-radius: 3px;
+  padding: 2px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+/* Colonne Droite : Encaissement & Totaux */
+.pos-v2-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pos-checkout-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.pos-checkout-head {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #6b7280;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Zone du montant total */
+.pos-total-display {
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: right;
+  margin: 12px 0;
+}
+
+.pos-total-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.pos-total-input {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 28px;
+  font-weight: 900;
+  color: #1e3a8a;
+  text-align: right;
+  border: none;
+  background: transparent;
+  width: 100%;
+  outline: none;
+}
+
+/* Boutons de coupures d'argent rapides */
+.pos-cash-presets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.pos-preset-btn {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  padding: 6px 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #334155;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s;
+}
+
+.pos-preset-btn:hover {
+  background: #e2e8f0;
+  border-color: #94a3b8;
+}
+
+.pos-preset-btn.exact {
+  background: #e0f2fe;
+  border-color: #7dd3fc;
+  color: #0369a1;
+}
+
+/* Saisie du montant remis */
+.pos-input-group {
+  margin-bottom: 10px;
+}
+
+.pos-input-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #4b5563;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.pos-remis-input {
+  width: 100%;
+  padding: 8px 12px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 20px;
+  font-weight: 800;
+  text-align: right;
+  border: 2px solid #cbd5e1;
+  border-radius: 6px;
+  color: #1f2937;
+  outline: none;
+}
+.pos-remis-input:focus {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+/* Bannière de monnaie à rendre */
+.pos-rendu-banner {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 6px;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 0;
+}
+
+.pos-rendu-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #166534;
+  text-transform: uppercase;
+}
+
+.pos-rendu-input {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 20px;
+  font-weight: 900;
+  color: #15803d;
+  text-align: right;
+  border: none;
+  background: transparent;
+  width: 130px;
+  outline: none;
+}
+
+/* Boutons de validation et actions */
+.pos-btn-validate {
+  width: 100%;
+  background: #276749;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 2px 4px rgba(39, 103, 73, 0.25);
+  transition: all 0.2s;
+  letter-spacing: 0.5px;
+}
+.pos-btn-validate:hover {
+  background: #1e5239;
+  transform: translateY(-1px);
+}
+
+.pos-secondary-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.pos-btn-secondary {
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #4b5563;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.pos-btn-secondary:hover {
+  background: #f1f5f9;
+}
+

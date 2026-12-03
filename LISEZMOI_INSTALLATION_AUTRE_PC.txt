@@ -1,0 +1,37 @@
+========================================================================
+   HBN COSMETIQUE - LOGICIEL DE GESTION COMMERCIALE, STOCKS & CAISSE
+========================================================================
+
+Ce dossier contient l'application HBN Cosmétique complète et autonome.
+Elle fonctionne 100% hors-ligne et ne nécessite AUCUNE installation préalable
+(le moteur est déjà inclus dans le dossier "runtime").
+
+------------------------------------------------------------------------
+COMMENT LANCER L'APPLICATION :
+------------------------------------------------------------------------
+
+1. POUR LANCER DIRECTEMENT :
+   👉 Double-cliquez sur : LANCER_APPLICATION.bat
+   Le logiciel s'ouvre directement dans sa fenêtre dédiée (mode application).
+
+2. POUR METTRE L'ICÔNE SUR LE BUREAU WINDOWS :
+   👉 Double-cliquez sur : CREER_RACCOURCI_BUREAU.bat
+   Un raccourci officiel avec le logo HBN Cosmétique sera créé sur votre Bureau.
+
+------------------------------------------------------------------------
+COMPTES UTILISATEURS PAR DEFAUT :
+------------------------------------------------------------------------
+
+• NITIEMA ASAEL     (Administrateur)  -> Mot de passe : admin123
+• madame KAFANDO    (Administrateur)  -> Mot de passe : admin123
+• REBECA KABORE     (Vendeur Caisse)  -> Mot de passe : vendeur123
+• NIKIEMA SAKINATOU (Vendeur Caisse)  -> Mot de passe : vendeur123
+
+------------------------------------------------------------------------
+INFORMATIONS TECHNIQUES :
+------------------------------------------------------------------------
+• Base de données locale : backend\data\cosmetiques.db (SQLite natif)
+• Moteur portable autonome : runtime\node.exe
+• Compatible : Windows 10 & Windows 11 (64 bits)
+• Contact Boutique HBN : 65 91 70 35
+========================================================================

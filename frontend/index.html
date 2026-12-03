@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HBN Cosmétique — Logiciel de Gestion Commerciale & Stocks</title>
+  <link rel="icon" type="image/png" href="assets/logo_blanc.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- EN-TÊTE PRINCIPAL (STYLE LUXE & COSMÉTIQUE) -->
+  <header class="app-header">
+    <div class="brand-section">
+      <div class="brand-logo-badge"
+        style="background: rgba(255,255,255,0.1); border: 1px solid rgba(197, 137, 64, 0.4); padding: 2px;">
+        <img src="assets/logo_blanc.png" alt="HBN Cosmétique" style="width: 38px; height: 38px; object-fit: contain;">
+      </div>
+      <div class="brand-titles">
+        <h1>HBN COSMÉTIQUE</h1>
+        <p>Gestion Commerciale & Point de Vente Local • Tél : 65 91 70 35</p>
+      </div>
+    </div>
+
+    <div class="header-meta">
+      <div class="clock-badge" id="liveClock">--:--:--</div>
+      <div class="user-badge">
+        <span id="headerUserName" style="font-weight: 700; font-size: 13px;">Chargement...</span>
+        <span id="headerUserRole" class="user-role-pill">...</span>
+      </div>
+      <button class="btn-logout" onclick="Auth.logout()" title="Changer de session utilisateur">
+        Changer Session
+      </button>
+    </div>
+  </header>
+
+  <!-- RUBAN DE NAVIGATION PRINCIPALE (STYLE GESTCOM) -->
+  <nav class="nav-ribbon">
+    <button class="nav-tab active" data-view="dashboard">
+      Tableau de Bord
+    </button>
+    <button class="nav-tab nav-tab-pos" data-view="pos">
+      Caisse / Point de Vente (POS)
+    </button>
+    <button class="nav-tab" data-view="arret_caisse">
+      Arrêt des Caisses
+    </button>
+    <button class="nav-tab" data-view="produits">
+      Gestion des Stocks & Produits
+    </button>
+    <button class="nav-tab" data-view="achats">
+      Gestion des Achats
+    </button>
+    <button class="nav-tab" data-view="clients">
+      Clients & Crédits
+    </button>
+    <button class="nav-tab" data-view="fournisseurs">
+      Fournisseurs
+    </button>
+    <button class="nav-tab" data-view="historique_ventes">
+      Journal des Ventes
+    </button>
+    <button class="nav-tab" data-view="utilisateurs">
+      Administration
+    </button>
+  </nav>
+
+  <!-- CONTENEUR DES VUES (SPA) -->
+  <main class="app-container">
+    <div id="viewDashboard" class="app-view" style="display: none;"></div>
+    <div id="viewPos" class="app-view" style="display: none;"></div>
+    <div id="viewArret_caisse" class="app-view" style="display: none;"></div>
+    <div id="viewProduits" class="app-view" style="display: none;"></div>
+    <div id="viewAchats" class="app-view" style="display: none;"></div>
+    <div id="viewClients" class="app-view" style="display: none;"></div>
+    <div id="viewFournisseurs" class="app-view" style="display: none;"></div>
+    <div id="viewHistorique_ventes" class="app-view" style="display: none;"></div>
+    <div id="viewUtilisateurs" class="app-view" style="display: none;"></div>
+  </main>
+
+  <!-- ==================== MODALES ==================== -->
+
+  <!-- 1. MODALE DE CONNEXION (STYLE IMAGE 2 "CONNEXION À GESTCOM") -->
+  <div id="loginModal" class="modal-overlay" style="display: none; z-index: 999999;">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3 style="font-size: 16px;">Connexion à GestCom — HBN Cosmétique</h3>
+      </div>
+      <form onsubmit="Auth.handleLogin(event)">
+        <div class="modal-body" style="display: flex; flex-direction: column; gap: 14px;">
+          <div style="text-align: center; padding: 10px 0;">
+            <img src="assets/logo_blanc.png" alt="HBN Cosmétique"
+              style="width: 120px; height: 120px; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.1));">
+            <div style="font-size: 11px; letter-spacing: 3px; color: #c58940; font-weight: 700; margin-top: 4px;">BEAUTÉ
+              & SOINS AUTHENTIQUES</div>
+          </div>
+
+          <div class="form-group">
+            <label>Nom d'Utilisateur :</label>
+            <input type="text" id="loginUsernameInput" list="usersDataList" class="form-control"
+              placeholder="Tapez votre nom ou cliquez ci-dessous..." autocomplete="username" required>
+            <datalist id="usersDataList"></datalist>
+            <div id="quickUsersContainer" style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px;"></div>
+          </div>
+
+          <div class="form-group">
+            <label>Mot de passe :</label>
+            <input type="password" id="loginPasswordInput" class="form-control" placeholder="Entrez votre mot de passe"
+              required>
+          </div>
+
+          <div id="registerRoleField" class="form-group"
+            style="display: none; background: #fdf4ff; padding: 8px; border-radius: 6px; border: 1px solid #f0abfc;">
+            <label style="color: #86198f;">Rôle pour ce nouveau compte :</label>
+            <select id="registerRoleSelect" class="form-control">
+              <option value="ADMINISTRATEUR">ADMINISTRATEUR (Gestion complète)</option>
+              <option value="VENDEUR">VENDEUR (Caisse & Ventes)</option>
+            </select>
+          </div>
+
+          <div
+            style="background: #f1f5f9; padding: 10px; border-radius: 6px; font-size: 11px; color: var(--text-muted); border: 1px solid var(--border);">
+            <strong>Base de données Locale :</strong> cosmetiques.db<br>
+            <em>Connexion directe sécurisée (100% hors-ligne)</em>
+          </div>
+
+          <div id="loginError" style="color: #ef4444; font-size: 12px; font-weight: 600; text-align: center;"></div>
+        </div>
+        <div class="modal-footer" style="flex-direction: column; gap: 8px;">
+          <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width: 100%;">
+            Se Connecter
+          </button>
+          <div style="text-align: center; width: 100%; font-size: 12px; margin-top: 4px;">
+            <a href="javascript:void(0)" onclick="Auth.toggleRegisterMode()" id="toggleRegisterLink"
+              style="color: var(--primary); font-weight: 600; text-decoration: none;">
+              + Nouveau compte ? Cliquez ici pour vous inscrire
+            </a>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. MODALE D'IMPRESSION DU TICKET DE CAISSE (THERMIQUE 80MM) -->
+  <div id="receiptModal" class="modal-overlay" style="display: none;">
+    <div class="modal-card" style="max-width: 400px;">
+      <div class="modal-header">
+        <h3>Ticket de Caisse Validé</h3>
+        <button onclick="document.getElementById('receiptModal').style.display = 'none'"
+          style="background: none; border: none; color: #ffffff; font-size: 20px; cursor: pointer;">&times;</button>
+      </div>
+      <div class="modal-body" id="receiptModalContent" style="padding: 10px;"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="document.getElementById('receiptModal').style.display = 'none'">
+          Fermer
+        </button>
+        <button class="btn btn-primary" onclick="POS.printReceipt()">
+          Imprimer le Ticket
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. MODALE PRODUIT (AJOUT / MODIFICATION) -->
+  <div id="produitModal" class="modal-overlay" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="prodModalTitle">Produit Cosmétique</h3>
+        <button onclick="document.getElementById('produitModal').style.display = 'none'"
+          style="background: none; border: none; color: #ffffff; font-size: 20px; cursor: pointer;">&times;</button>
+      </div>
+      <form onsubmit="Produits.handleFormSubmit(event)">
+        <input type="hidden" id="prodId">
+        <div class="modal-body" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="form-group" style="grid-column: span 2;">
+            <label>Désignation du Produit : *</label>
+            <input type="text" id="prodNom" class="form-control" required
+              placeholder="Ex: Crème Visage Hydratante 50ml">
+          </div>
+          <div class="form-group">
+            <label>Code-barres :</label>
+            <input type="text" id="prodCodeBarre" class="form-control" placeholder="Scanner ou taper le code">
+          </div>
+          <div class="form-group">
+            <label>Catégorie :</label>
+            <select id="prodCategorie" class="form-control"></select>
+          </div>
+          <div class="form-group">
+            <label>Fournisseur :</label>
+            <select id="prodFournisseur" class="form-control"></select>
+          </div>
+          <div class="form-group">
+            <label>N° de Lot :</label>
+            <input type="text" id="prodLot" class="form-control" placeholder="Ex: LOT-2026-X1">
+          </div>
+          <div class="form-group">
+            <label>Date de Péremption :</label>
+            <input type="date" id="prodPeremption" class="form-control">
+          </div>
+          <div class="form-group">
+            <label>Prix d'Achat (F CFA) :</label>
+            <input type="number" id="prodPrixAchat" class="form-control" min="0" step="50">
+          </div>
+          <div class="form-group">
+            <label>Prix de Vente (F CFA) : *</label>
+            <input type="number" id="prodPrixVente" class="form-control" required min="0" step="50">
+          </div>
+          <div class="form-group">
+            <label>Stock Actuel en Magasin :</label>
+            <input type="number" id="prodStock" class="form-control" min="0">
+          </div>
+          <div class="form-group">
+            <label>Seuil d'Alerte :</label>
+            <input type="number" id="prodSeuil" class="form-control" min="1" value="5">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary"
+            onclick="document.getElementById('produitModal').style.display = 'none'">Annuler</button>
+          <button type="submit" class="btn btn-primary">Enregistrer Produit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. MODALE MOUVEMENT DE CAISSE (DÉPENSE / DÉPÔT) -->
+  <div id="mouvementModal" class="modal-overlay" style="display: none;">
+    <div class="modal-card" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3 id="mvtTitle">Mouvement de Caisse</h3>
+        <button onclick="document.getElementById('mouvementModal').style.display = 'none'"
+          style="background: none; border: none; color: #ffffff; font-size: 20px; cursor: pointer;">&times;</button>
+      </div>
+      <form onsubmit="ArretCaisse.handleMouvementSubmit(event)">
+        <input type="hidden" id="mvtType" value="DEPENSE">
+        <div class="modal-body" style="display: flex; flex-direction: column; gap: 12px;">
+          <div class="form-group">
+            <label>Montant (F CFA) : *</label>
+            <input type="number" id="mvtMontant" class="form-control" required min="1" placeholder="Ex: 5000">
+          </div>
+          <div class="form-group">
+            <label>Motif de la Dépense / Dépôt : *</label>
+            <input type="text" id="mvtMotif" class="form-control" required
+              placeholder="Ex: Achat fournitures bureau, facture...">
+          </div>
+          <div class="form-group">
+            <label>Bénéficiaire ou Agent :</label>
+            <input type="text" id="mvtAgent" class="form-control">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary"
+            onclick="document.getElementById('mouvementModal').style.display = 'none'">Annuler</button>
+          <button type="submit" class="btn btn-primary">Valider</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. MODALE ACHAT / RÉAPPROVISIONNEMENT -->
+  <div id="achatModal" class="modal-overlay" style="display: none;">
+    <div class="modal-card" style="max-width: 750px;">
+      <div class="modal-header">
+        <h3>Nouvel Achat Fournisseur (Entrée en Stock)</h3>
+        <button onclick="document.getElementById('achatModal').style.display = 'none'"
+          style="background: none; border: none; color: #ffffff; font-size: 20px; cursor: pointer;">&times;</button>
+      </div>
+      <form onsubmit="Achats.handleAchatSubmit(event)">
+        <div class="modal-body" style="display: flex; flex-direction: column; gap: 14px;">
+          <div class="form-group">
+            <label>Fournisseur :</label>
+            <select id="achatFournisseurSelect" class="form-control"></select>
+          </div>
+
+          <div
+            style="background: #f8fafc; padding: 12px; border-radius: 6px; border: 1px solid var(--border); display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 8px; align-items: flex-end;">
+            <div class="form-group">
+              <label>Produit à ajouter :</label>
+              <select id="achatAddProdSelect" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label>Quantité :</label>
+              <input type="number" id="achatAddQte" class="form-control" value="1" min="1">
+            </div>
+            <div class="form-group">
+              <label>Prix Achat Unitaire :</label>
+              <input type="number" id="achatAddPrix" class="form-control" min="0" placeholder="F CFA">
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="Achats.addLineToAchat()" style="height: 38px;">
+              + Ajouter
+            </button>
+          </div>
+
+          <!-- TABLE DES ARTICLES DE L'ACHAT -->
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Produit</th>
+                <th style="text-align: center;">Quantité</th>
+                <th style="text-align: right;">Prix Achat Unitaire</th>
+                <th style="text-align: right;">Sous-Total</th>
+                <th style="text-align: center;">Retirer</th>
+              </tr>
+            </thead>
+            <tbody id="achatModalLinesTbody"></tbody>
+          </table>
+
+          <div style="display: flex; justify-content: flex-end; font-size: 16px; font-weight: bold;">
+            Total Commande : <span id="achatModalTotal" style="color: var(--primary); margin-left: 10px;">0 F</span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary"
+            onclick="document.getElementById('achatModal').style.display = 'none'">Annuler</button>
+          <button type="submit" class="btn btn-success">Enregistrer & Incrémenter les Stocks</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. MODALE CLIENT -->
+  <div id="clientModal" class="modal-overlay" style="display: none;">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3>Fiche Client</h3>
+        <button onclick="document.getElementById('clientModal').style.display = 'none'"
+          style="background: none; border: none; color: #ffffff; font-size: 20px; cursor: pointer;">&times;</button>
+      </div>
+      <form onsubmit="Clients.handleFormSubmit(event)">
+        <input type="hidden" id="clientId">
+        <div class="modal-body" style="display: flex; flex-direction: column; gap: 12px;">
+          <div class="form-group">
+            <label>Nom complet / Raison Sociale : *</label>
+            <input type="text" id="clientNom" class="form-control" required placeholder="Ex: Mme KABORE Awa">
+          </div>
+          <div class="form-group">
+            <label>Numéro de Téléphone :</label>
+            <input type="text" id="clientTel" class="form-control" placeholder="Ex: 70 00 00 00">
+          </div>
+          <div class="form-group">
+            <label>Solde Dette / Crédit Initial (F CFA) :</label>
+            <input type="number" id="clientDette" class="form-control" min="0" value="0">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary"
+            onclick="document.getElementById('clientModal').style.display = 'none'">Annuler</button>
+          <button type="submit" class="btn btn-primary">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 7. MODALE FOURNISSEUR -->
+  <div id="fournisseurModal" class="modal-overlay" style="display: none;">
+    <div class="modal-card" style="max-width: 460px;">
+      <div class="modal-header">
+        <h3>Fiche Fournisseur</h3>
+        <button onclick="document.getElementById('fournisseurModal').style.display = 'none'"
+          style="background: none; border: none; color: #ffffff; font-size: 20px; cursor: pointer;">&times;</button>
+      </div>
+      <form onsubmit="Fournisseurs.handleFormSubmit(event)">
+        <input type="hidden" id="fournId">
+        <div class="modal-body" style="display: flex; flex-direction: column; gap: 12px;">
+          <div class="form-group">
+            <label>Raison Sociale / Nom : *</label>
+            <input type="text" id="fournNom" class="form-control" required
+              placeholder="Ex: Laboratoires Bio Cosmétique">
+          </div>
+          <div class="form-group">
+            <label>Téléphone :</label>
+            <input type="text" id="fournTel" class="form-control" placeholder="Ex: +226 25 00 00 00">
+          </div>
+          <div class="form-group">
+            <label>Adresse :</label>
+            <input type="text" id="fournAdresse" class="form-control" placeholder="Ex: Avenue de l'Indépendance">
+          </div>
+          <div class="form-group">
+            <label>Email :</label>
+            <input type="email" id="fournEmail" class="form-control" placeholder="contact@fournisseur.com">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary"
+            onclick="document.getElementById('fournisseurModal').style.display = 'none'">Annuler</button>
+          <button type="submit" class="btn btn-primary">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 8. MODALE UTILISATEUR -->
+  <div id="userModal" class="modal-overlay" style="display: none;">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3>Créer un Utilisateur</h3>
+        <button onclick="document.getElementById('userModal').style.display = 'none'"
+          style="background: none; border: none; color: #ffffff; font-size: 20px; cursor: pointer;">&times;</button>
+      </div>
+      <form onsubmit="Utilisateurs.handleFormSubmit(event)">
+        <div class="modal-body" style="display: flex; flex-direction: column; gap: 12px;">
+          <div class="form-group">
+            <label>Nom d'Utilisateur : *</label>
+            <input type="text" id="userNom" class="form-control" required placeholder="Ex: TRAORE ALIMA">
+          </div>
+          <div class="form-group">
+            <label>Mot de passe : *</label>
+            <input type="password" id="userMdp" class="form-control" required placeholder="Mot de passe confidentiel">
+          </div>
+          <div class="form-group">
+            <label>Rôle :</label>
+            <select id="userRole" class="form-control">
+              <option value="VENDEUR">VENDEUR (Accès Caisse & Consultation)</option>
+              <option value="ADMINISTRATEUR">ADMINISTRATEUR (Accès Total & Gestion)</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary"
+            onclick="document.getElementById('userModal').style.display = 'none'">Annuler</button>
+          <button type="submit" class="btn btn-primary">Créer Compte</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SCRIPTS APPLICATION -->
+  <script src="assets/icons.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/pos.js"></script>
+  <script src="js/arretCaisse.js"></script>
+  <script src="js/produits.js"></script>
+  <script src="js/achats.js"></script>
+  <script src="js/clients.js"></script>
+  <script src="js/fournisseurs.js"></script>
+  <script src="js/utilisateurs.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
